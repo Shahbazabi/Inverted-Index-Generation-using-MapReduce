@@ -1,0 +1,37 @@
+Summarizing Too Big for Context with MapReduce and LLMs
+Wei Hsia
+Wei Hsia
+7 min read
+·
+Jan 30, 2026
+
+As developers, we’re constantly looking for efficient ways to process and understand vast amounts of data. This is especially true when dealing with unstructured information, like free-form text feedback. We recently faced a challenge: how to summarize and categorize a massive dataset of user comments without losing crucial insights or getting bogged down by the limitations of large language model (LLM) context windows. Our solution? A modern twist on the MapReduce framework, powered by BigQuery and LLMs such as Gemini.
+The Challenge: Drowning in Data, Throttled by Context
+
+We collected a ton of valuable free-form text feedback, initially stored in Google Sheets and then consolidated into a BigQuery table with Connected Sheets. Our goal was two-fold: classify and label each piece of feedback, and generate an overarching summary of all comments.
+
+The immediate hurdle with LLMs was the context window. Extremely large context windows meant prohibitively long processing times, while overly short ones inevitably led to data truncation and loss of fidelity. We needed a way to process our data in manageable chunks while maintaining a comprehensive view.
+Enter MapReduce: A Familiar Framework for a New Problem
+
+We took a page from the distributed computing playbook and adapted the core principles of the MapReduce framework. For those unfamiliar, MapReduce is a programming model for processing large datasets with a parallel, distributed algorithm on a cluster. It essentially involves two main phases:
+
+    Map: Takes a set of data and converts it into another set of data, where individual elements are broken down into key/value pairs.
+    Reduce: Takes the output from the Map phase and combines those data tuples into a smaller set of tuples.
+
+Press enter or click to view image in full size
+Our Multi-Pass Approach with BigQuery and LLMs
+
+Here’s how we implemented this framework to tackle our feedback summarization challenge:
+Step 1: Data Ingestion and LLM Parsing
+
+All raw feedback, initially collected from various Google Sheets, was first linked to a BigQuery table. This provided a centralized and scalable repository for our data.
+
+We leveraged an LLM to perform an initial parsing of the raw text. The goal here was to extract the core feedback portions, cleaning up any extraneous information and preparing the text for subsequent processing. Effectively reducing the amount of text and preparing it for our processing.
+Step 2: Summarize and Tag (Map Phase)
+
+This was where the MapReduce paradigm truly began to shine. We processed the extracted feedback in smaller, manageable chunks. For each chunk, we used an LLM to:
+
+    Summarize: Create a concise summary of the feedback within that chunk.
+    Tag: Apply relevant tags or keywords that categorized the feedback.
+
+Think of each LLM call on a chunk as a “mapper” function, taking a piece of feedback and outputting a summary and a list of tags.
